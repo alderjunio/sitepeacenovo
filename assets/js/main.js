@@ -1,43 +1,8 @@
-import { SITE_CONFIG, buildWhatsAppUrl } from './config/site.config.js';
-import { escapeHtml, renderSharedLayout } from './components/layout.js';
 import { initNavigation } from './components/navigation.js';
-import { renderServicesSection } from './components/services-section.js';
-import { renderBlogPreview } from './components/blog-section.js';
 
-function renderMetrics() {
-  const container = document.querySelector('[data-metrics-grid]');
-  if (!container) return;
-
-  container.innerHTML = SITE_CONFIG.metrics
-    .map(
-      (metric) => `
-        <article class="metric-card">
-          <p class="metric-value">
-            ${escapeHtml(metric.value)}${metric.suffix ? `<span>${escapeHtml(metric.suffix)}</span>` : ''}
-          </p>
-          <h3 class="metric-label">${escapeHtml(metric.label)}</h3>
-          <p class="metric-detail">${escapeHtml(metric.detail)}</p>
-        </article>
-      `
-    )
-    .join('');
-}
-
-function renderPrinciples() {
-  const container = document.querySelector('[data-principles-grid]');
-  if (!container) return;
-
-  container.innerHTML = SITE_CONFIG.principles
-    .map(
-      (principle) => `
-        <div class="principle-item">
-          <h3>${escapeHtml(principle.title)}</h3>
-          <p>${escapeHtml(principle.description)}</p>
-        </div>
-      `
-    )
-    .join('');
-}
+const WHATSAPP_NUMBER = '5595991192528';
+const WHATSAPP_DISPLAY = '(95) 99119-2528';
+const HERO_VIDEO_ENABLED = false; // Troque para true quando colocar institucional.mp4 em assets/media/video/
 
 function initHeroVideoFallback() {
   const mediaCard = document.querySelector('[data-hero-media]');
@@ -46,16 +11,16 @@ function initHeroVideoFallback() {
   const video = mediaCard.querySelector('video');
   mediaCard.classList.add('is-fallback');
 
-  if (!SITE_CONFIG.heroVideo?.enabled || !video || typeof video.canPlayType !== 'function') {
+  if (!HERO_VIDEO_ENABLED || !video || typeof video.canPlayType !== 'function') {
     return;
   }
 
   const mp4Source = document.createElement('source');
-  mp4Source.src = SITE_CONFIG.heroVideo.mp4;
+  mp4Source.src = './assets/media/video/institucional.mp4';
   mp4Source.type = 'video/mp4';
 
   const webmSource = document.createElement('source');
-  webmSource.src = SITE_CONFIG.heroVideo.webm;
+  webmSource.src = './assets/media/video/institucional.webm';
   webmSource.type = 'video/webm';
 
   let failedSources = 0;
@@ -94,7 +59,7 @@ function initContactForm() {
       return;
     }
 
-    const composed = [
+    const text = [
       `Olá, Peace Contabilidade! Meu nome é ${name}.`,
       company ? `Empresa: ${company}.` : '',
       topic ? `Assunto: ${topic}.` : '',
@@ -103,51 +68,23 @@ function initContactForm() {
       .filter(Boolean)
       .join(' ');
 
-    const waUrl = buildWhatsAppUrl(composed);
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
+    const link = document.createElement('a');
+    link.href = waUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.style.textDecoration = 'underline';
+    link.style.fontWeight = '700';
+    link.textContent = `Clique aqui para abrir no WhatsApp (${WHATSAPP_DISPLAY})`;
+
     feedback.hidden = false;
-    feedback.innerHTML = `Mensagem preparada com sucesso. <a href="${escapeHtml(
-      waUrl
-    )}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Clique aqui para abrir no WhatsApp (${escapeHtml(
-      SITE_CONFIG.contact.phoneDisplay
-    )})</a>.`;
+    feedback.replaceChildren(document.createTextNode('Mensagem preparada com sucesso. '), link, document.createTextNode('.'));
 
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   });
 }
 
-function syncLegalDetails() {
-  const { technicalResponsible, fullAddress } = SITE_CONFIG.legal;
-  const crcSuffix = technicalResponsible.crc ? ` • ${technicalResponsible.crc}` : '';
-
-  const authorEl = document.querySelector('[data-technical-author]');
-  if (authorEl) {
-    authorEl.textContent = `— ${technicalResponsible.name} • ${technicalResponsible.category}${crcSuffix} • CEO da ${SITE_CONFIG.brandName}`;
-  }
-
-  const contactTechEl = document.querySelector('[data-contact-technical]');
-  if (contactTechEl) {
-    contactTechEl.textContent = `${technicalResponsible.name} — ${technicalResponsible.category}${crcSuffix}`;
-  }
-
-  const contactLocationEl = document.querySelector('[data-contact-location]');
-  if (contactLocationEl && fullAddress) {
-    contactLocationEl.textContent = fullAddress;
-  }
-}
-
-async function bootstrapHome() {
-  renderSharedLayout({ basePath: './', activePage: 'home' });
-  initNavigation();
-  initHeroVideoFallback();
-  syncLegalDetails();
-  renderMetrics();
-  renderPrinciples();
-  initContactForm();
-
-  await Promise.all([
-    renderServicesSection('[data-services-grid]'),
-    renderBlogPreview({ containerSelector: '[data-blog-preview]', basePath: './', limit: 3 })
-  ]);
-}
-
-bootstrapHome();
+initNavigation();
+initHeroVideoFallback();
+initContactForm();
