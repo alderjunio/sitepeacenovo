@@ -75,28 +75,6 @@ function initHeroVideoFallback() {
   video.load();
 }
 
-function initMapFacade() {
-  const mapWrap = document.querySelector('[data-map-wrap]');
-  const trigger = document.querySelector('[data-load-map]');
-  if (!mapWrap || !trigger) return;
-
-  trigger.addEventListener(
-    'click',
-    () => {
-      const iframe = document.createElement('iframe');
-      iframe.className = 'map-iframe';
-      iframe.title =
-        'Localização da Peace Contabilidade no Google Maps — Alameda Antares, 198, Cidade Satélite, Boa Vista - RR';
-      iframe.src = SITE_CONFIG.contact.mapsEmbedUrl;
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      iframe.allowFullscreen = true;
-      mapWrap.replaceChildren(iframe);
-    },
-    { once: true }
-  );
-}
-
 function initContactForm() {
   const form = document.querySelector('[data-contact-form]');
   const feedback = document.querySelector('[data-contact-feedback]');
@@ -161,7 +139,6 @@ async function bootstrapHome() {
   renderSharedLayout({ basePath: './', activePage: 'home' });
   initNavigation();
   initHeroVideoFallback();
-  initMapFacade();
   syncLegalDetails();
   renderMetrics();
   renderPrinciples();
