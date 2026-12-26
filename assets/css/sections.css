@@ -140,9 +140,11 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-4);
+  align-items: stretch;
 }
 
 .metric-card {
+  height: 100%;
   padding: var(--space-6);
   border-radius: var(--radius-md);
   background-color: var(--color-bg);
@@ -267,9 +269,11 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-3);
+  align-items: stretch;
 }
 
 .principle-item {
+  height: 100%;
   padding: var(--space-4);
   border-radius: var(--radius-md);
   background-color: var(--color-bg);
@@ -292,6 +296,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-5);
+  align-items: stretch;
 }
 
 .service-card {
@@ -326,8 +331,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  margin-top: auto;
-  padding-top: var(--space-2);
+  margin-top: 0;
+  padding-top: var(--space-1);
 }
 
 .service-card__list li {
@@ -345,7 +350,8 @@
 }
 
 .service-card__cta {
-  margin-top: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
   width: 100%;
 }
 
@@ -439,15 +445,23 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-8);
-  align-items: start;
+  align-items: stretch;
 }
 
 .contact-card,
 .contact-form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: var(--space-6);
   border-radius: var(--radius-lg);
   background-color: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(68, 172, 204, 0.22);
+}
+
+.contact-card .btn--whatsapp {
+  margin-top: auto;
+  width: fit-content;
 }
 
 .contact-info-list {
@@ -480,7 +494,28 @@
 .form-grid {
   display: flex;
   flex-direction: column;
+  flex: 1;
   gap: var(--space-4);
+}
+
+.contact-form__footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.contact-form__privacy {
+  font-size: 0.8rem;
+  color: var(--color-text-inverse-muted);
+  text-align: center;
+}
+
+.contact-form__privacy a {
+  color: var(--color-cyan-400);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .field {
@@ -697,6 +732,47 @@
   background-color: var(--color-cyan-100);
   color: var(--color-navy-900);
   font-size: 0.88rem;
+}
+
+/* Páginas Legais (Termos de Uso e Privacidade) */
+.legal-doc {
+  max-width: 50rem;
+  margin-inline: auto;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.legal-doc__meta {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  border-left: 4px solid var(--color-teal-600);
+  font-size: 0.92rem;
+  color: var(--color-text-primary);
+}
+
+.legal-doc h2 {
+  margin-top: var(--space-2);
+  font-size: 1.18rem;
+  color: var(--color-navy-900);
+}
+
+.legal-doc p {
+  color: var(--color-text-secondary);
+}
+
+.legal-doc code {
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background-color: var(--color-surface-muted);
+  color: var(--color-navy-900);
+  font-size: 0.9em;
 }
 
 /* Breakpoints Progressivos Mobile-First */

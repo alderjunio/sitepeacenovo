@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Área do Cliente (Login) | Peace Contabilidade®</title>
+    <meta http-equiv="refresh" content="0; url=https://app.peacecontabilidade.com" />
+    <title>Login — Sistema Interno | Peace Contabilidade®</title>
     <meta
       name="description"
-      content="Acesse a Área do Cliente da Peace Contabilidade® em Boa Vista, RR. Portal preparado para integração com API de serviços."
+      content="Redirecionamento para o sistema interno oficial da Peace Contabilidade® em https://app.peacecontabilidade.com."
     />
     <meta name="theme-color" content="#22273d" />
     <link rel="icon" type="image/x-icon" href="../favicon.ico" />
@@ -23,72 +24,34 @@
     <link rel="stylesheet" href="../assets/css/sections.css" />
   </head>
   <body>
-    <a class="skip-link" href="#conteudo-login">Ir para o formulário de acesso</a>
+    <a class="skip-link" href="#conteudo-login">Ir para o acesso ao sistema interno</a>
     <header class="site-header" id="site-header"></header>
 
     <main id="conteudo-login">
       <section class="page-banner">
         <div class="container">
-          <span class="eyebrow eyebrow--dark">Portal do Cliente</span>
-          <h1 class="page-banner__title">Área do Cliente — Peace Contabilidade®</h1>
+          <span class="eyebrow eyebrow--dark">Acesso ao Sistema Interno</span>
+          <h1 class="page-banner__title">Login — Peace Contabilidade®</h1>
           <p class="page-banner__subtitle">
-            Ambiente preparado para acesso a guias, relatórios contábeis e documentos da sua
-            empresa.
+            O acesso de login oficial está disponível no sistema interno
+            <strong>app.peacecontabilidade.com</strong>.
           </p>
         </div>
       </section>
 
       <section class="section">
         <div class="container">
-          <div class="login-shell">
-            <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 0.5rem;">
-              Entrar no Portal
+          <div class="login-shell" style="text-align: center;">
+            <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 0.75rem;">
+              Redirecionando para o sistema interno
             </h2>
-            <p style="font-size: 0.94rem; color: var(--color-text-muted); margin-bottom: 1.5rem;">
-              Informe seu e-mail ou CNPJ cadastrado para acessar seus documentos.
+            <p style="font-size: 0.96rem; color: var(--color-text-secondary); margin-bottom: 1.5rem;">
+              Caso o redirecionamento automático não aconteça em instantes, clique no botão abaixo
+              para acessar o sistema interno da Peace Contabilidade®.
             </p>
-
-            <form class="form-grid" data-login-form novalidate>
-              <div class="field field--light">
-                <label for="login-identity">E-mail ou CNPJ</label>
-                <input
-                  id="login-identity"
-                  name="identity"
-                  type="text"
-                  placeholder="empresa@dominio.com ou 00.000.000/0001-00"
-                  autocomplete="username"
-                  required
-                />
-              </div>
-
-              <div class="field field--light">
-                <label for="login-password">Senha</label>
-                <input
-                  id="login-password"
-                  name="password"
-                  type="password"
-                  placeholder="Digite sua senha"
-                  autocomplete="current-password"
-                  required
-                />
-              </div>
-
-              <button class="btn btn--primary" type="submit">Acessar Área do Cliente</button>
-            </form>
-
-            <div class="login-notice" data-login-feedback aria-live="polite">
-              <strong>Versão inicial sem banco de dados:</strong> a autenticação completa será
-              conectada à API da Peace Contabilidade na próxima etapa. Caso precise de uma guia ou
-              documento agora, fale pelo
-              <a
-                href="https://wa.me/5595991192528?text=Ol%C3%A1!%20Preciso%20de%20suporte%20para%20acessar%20documentos%20na%20%C3%81rea%20do%20Cliente."
-                target="_blank"
-                rel="noopener noreferrer"
-                style="text-decoration: underline; font-weight: 700;"
-              >
-                WhatsApp (95) 99119-2528
-              </a>.
-            </div>
+            <a class="btn btn--primary" href="https://app.peacecontabilidade.com">
+              Acessar https://app.peacecontabilidade.com
+            </a>
           </div>
         </div>
       </section>
@@ -102,17 +65,6 @@
 
       renderSharedLayout({ basePath: '../', activePage: 'login' });
       initNavigation();
-
-      const loginForm = document.querySelector('[data-login-form]');
-      const loginFeedback = document.querySelector('[data-login-feedback]');
-
-      if (loginForm && loginFeedback) {
-        loginForm.addEventListener('submit', (event) => {
-          event.preventDefault();
-          loginFeedback.innerHTML =
-            '<strong>Integração em implantação:</strong> o login via API ainda não está ativo neste MVP estático. Solicite seus documentos diretamente pelo <a href="https://wa.me/5595991192528" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; font-weight: 700;">WhatsApp (95) 99119-2528</a>.';
-        });
-      }
     </script>
   </body>
 </html>

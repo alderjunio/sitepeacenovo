@@ -8,7 +8,7 @@ export const SITE_CONFIG = Object.freeze({
   shortBrand: 'Peace Contabilidade',
   logos: {
     lightSurface: 'logos/logo_peace_registrada.png',
-    darkSurface: 'logos/logo_peace_registrada.png',
+    darkSurface: 'assets/media/logos/logo-peace-registrada-escuro.png',
     founderPhoto: 'logos/wenderson.png'
   },
   heroVideo: {
@@ -93,11 +93,15 @@ export const SITE_CONFIG = Object.freeze({
     { label: 'Blog', anchor: 'blog/', path: 'blog/' },
     { label: 'Contato', anchor: '#contato', path: 'index.html#contato' }
   ],
-  clientArea: {
+  internalLogin: {
     label: 'Login',
-    fullLabel: 'Área do Cliente',
-    path: 'login/'
+    title: 'Acessar sistema interno Peace Contabilidade®',
+    url: 'https://app.peacecontabilidade.com'
   },
+  legalLinks: [
+    { label: 'Termos de Uso', path: 'termos-de-uso/' },
+    { label: 'Política de Privacidade', path: 'privacidade/' }
+  ],
   usefulLinks: [
     {
       label: 'Emissão CNPJ',

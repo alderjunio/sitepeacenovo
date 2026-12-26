@@ -71,8 +71,7 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
       )
       .join('');
 
-    const loginHref = `${basePath}${SITE_CONFIG.clientArea.path}`;
-    const loginActive = activePage === 'login';
+    const loginHref = SITE_CONFIG.internalLogin.url;
     const headerLogoSrc = `${basePath}${SITE_CONFIG.logos.lightSurface}`;
 
     headerEl.innerHTML = `
@@ -131,13 +130,17 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
 
           <div class="nav-actions">
             <a
-              class="btn btn--primary${loginActive ? ' is-active' : ''}"
+              class="btn btn--primary"
               href="${escapeHtml(loginHref)}"
-              ${loginActive ? 'aria-current="page"' : ''}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="${escapeHtml(SITE_CONFIG.internalLogin.title)}"
             >
-              ${escapeHtml(SITE_CONFIG.clientArea.label)} (${escapeHtml(
-      SITE_CONFIG.clientArea.fullLabel
-    )})
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke-linecap="round"/>
+              </svg>
+              <span>${escapeHtml(SITE_CONFIG.internalLogin.label)}</span>
             </a>
           </div>
         </nav>
@@ -151,26 +154,40 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
     const institutionalLinks = [
       ...SITE_CONFIG.navigation.map((item) => ({
         label: item.label,
-        href: resolveNavHref(item, { basePath, isHome })
+        href: resolveNavHref(item, { basePath, isHome }),
+        external: false
       })),
       {
-        label: `${SITE_CONFIG.clientArea.label} (${SITE_CONFIG.clientArea.fullLabel})`,
-        href: `${basePath}${SITE_CONFIG.clientArea.path}`
-      }
+        label: SITE_CONFIG.internalLogin.label,
+        href: SITE_CONFIG.internalLogin.url,
+        external: true
+      },
+      ...SITE_CONFIG.legalLinks.map((item) => ({
+        label: item.label,
+        href: `${basePath}${item.path}`,
+        external: false
+      }))
     ];
 
-    const legalItems = [
+    const legalBlocks = [
       SITE_CONFIG.legal.corporateName
-        ? `Razão Social: ${SITE_CONFIG.legal.corporateName}`
-        : '',
-      SITE_CONFIG.legal.cnpj ? `CNPJ: ${SITE_CONFIG.legal.cnpj}` : '',
-      SITE_CONFIG.legal.companyCrc ? `CRC da Organização: ${SITE_CONFIG.legal.companyCrc}` : '',
-      `Responsável Técnico: ${SITE_CONFIG.legal.technicalResponsible.name} • ${SITE_CONFIG.legal.technicalResponsible.category}${
-        SITE_CONFIG.legal.technicalResponsible.crc
-          ? ` • ${SITE_CONFIG.legal.technicalResponsible.crc}`
-          : ''
-      }`,
-      SITE_CONFIG.legal.fullAddress ? `Endereço: ${SITE_CONFIG.legal.fullAddress}` : ''
+        ? { label: 'Razão Social', value: SITE_CONFIG.legal.corporateName }
+        : null,
+      SITE_CONFIG.legal.cnpj ? { label: 'CNPJ', value: SITE_CONFIG.legal.cnpj } : null,
+      SITE_CONFIG.legal.companyCrc
+        ? { label: 'CRC da Organização', value: SITE_CONFIG.legal.companyCrc }
+        : null,
+      {
+        label: 'Responsável Técnico',
+        value: `${SITE_CONFIG.legal.technicalResponsible.name} • ${SITE_CONFIG.legal.technicalResponsible.category}${
+          SITE_CONFIG.legal.technicalResponsible.crc
+            ? ` • ${SITE_CONFIG.legal.technicalResponsible.crc}`
+            : ''
+        }`
+      },
+      SITE_CONFIG.legal.fullAddress
+        ? { label: 'Endereço', value: SITE_CONFIG.legal.fullAddress }
+        : null
     ].filter(Boolean);
 
     footerEl.innerHTML = `
@@ -180,28 +197,22 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
             <a class="brand-link" href="${escapeHtml(basePath)}index.html" aria-label="${escapeHtml(
       SITE_CONFIG.brandName
     )} — Voltar ao início">
-              <span class="footer-logo-badge">
-                <img
-                  class="brand-logo brand-logo--footer"
-                  src="${escapeHtml(footerLogoSrc)}"
-                  alt="${escapeHtml(SITE_CONFIG.brandName)}"
-                  width="400"
-                  height="167"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
+              <img
+                class="brand-logo brand-logo--footer"
+                src="${escapeHtml(footerLogoSrc)}"
+                alt="${escapeHtml(SITE_CONFIG.brandName)}"
+                width="400"
+                height="167"
+                loading="lazy"
+                decoding="async"
+              />
             </a>
             <p class="footer-slogan">"${escapeHtml(SITE_CONFIG.slogan)}"</p>
             <div class="footer-meta">
               <a href="${escapeHtml(whatsappHref)}" target="_blank" rel="noopener noreferrer">
                 WhatsApp / Telefone: ${escapeHtml(SITE_CONFIG.contact.phoneDisplay)}
               </a>
-              <a href="${escapeHtml(
-                SITE_CONFIG.contact.mapsUrl
-              )}" target="_blank" rel="noopener noreferrer">
-                ${escapeHtml(SITE_CONFIG.legal.fullAddress || SITE_CONFIG.location)}
-              </a>
+              <span>Atendimento presencial e digital • ${escapeHtml(SITE_CONFIG.location)}</span>
             </div>
           </div>
 
@@ -211,7 +222,9 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
               ${institutionalLinks
                 .map(
                   (link) =>
-                    `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`
+                    `<li><a href="${escapeHtml(link.href)}"${
+                      link.external ? ' target="_blank" rel="noopener noreferrer"' : ''
+                    }>${escapeHtml(link.label)}</a></li>`
                 )
                 .join('')}
             </ul>
@@ -258,14 +271,33 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
           </div>
         </div>
 
-        <div class="footer-legal" aria-label="Identificação profissional e cadastral">
-          ${legalItems.map((item) => `<span>${escapeHtml(item)}</span>`).join('')}
+        <div class="footer-legal-grid" aria-label="Identificação profissional e cadastral">
+          ${legalBlocks
+            .map(
+              (item) => `
+                <div class="footer-legal-item">
+                  <span>${escapeHtml(item.label)}</span>
+                  <strong>${escapeHtml(item.value)}</strong>
+                </div>
+              `
+            )
+            .join('')}
         </div>
 
         <div class="footer-bottom">
           <p>&copy; ${SITE_CONFIG.year} ${escapeHtml(
       SITE_CONFIG.brandName
     )}. Todos os direitos reservados.</p>
+          <nav class="footer-bottom-links" aria-label="Documentos legais">
+            ${SITE_CONFIG.legalLinks
+              .map(
+                (item) =>
+                  `<a href="${escapeHtml(basePath)}${escapeHtml(item.path)}">${escapeHtml(
+                    item.label
+                  )}</a>`
+              )
+              .join('')}
+          </nav>
           <p class="footer-credit"><strong>${escapeHtml(SITE_CONFIG.developerCredit)}</strong></p>
         </div>
       </div>

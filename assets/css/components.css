@@ -34,18 +34,8 @@
 }
 
 .brand-logo--footer {
-  height: 46px;
-  max-width: 210px;
-}
-
-.footer-logo-badge {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  padding: 0.55rem 0.95rem;
-  border-radius: var(--radius-md);
-  background-color: #ffffff;
-  box-shadow: var(--shadow-sm);
+  height: 52px;
+  max-width: 230px;
 }
 
 .nav-toggle {
@@ -334,22 +324,61 @@
   transform: translateY(-2px);
 }
 
-.footer-legal {
+.footer-legal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-legal-item {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-6);
-  padding-top: var(--space-5);
-  font-size: 0.85rem;
-  color: var(--color-text-inverse-muted);
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.footer-legal-item span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-cyan-400);
+}
+
+.footer-legal-item strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-text-inverse);
+  line-height: 1.45;
 }
 
 .footer-bottom {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding-top: var(--space-4);
-  font-size: 0.875rem;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  font-size: 0.85rem;
   color: var(--color-text-inverse-muted);
+}
+
+.footer-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.footer-bottom-links a {
+  color: var(--color-text-inverse-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-bottom-links a:hover {
+  color: #ffffff;
 }
 
 .footer-credit strong {
@@ -364,6 +393,11 @@
 
   .footer-grid {
     grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+
+  .footer-legal-grid {
+    grid-template-columns: 0.7fr 1.15fr 1.15fr;
+    gap: var(--space-6);
   }
 
   .footer-bottom {
