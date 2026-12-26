@@ -1,0 +1,12 @@
+# Instruções internas locais (não publicar no repositório público de teste)
+SKILL.md
+prompt.txt
+
+# Artes originais pesadas/históricas (mantém apenas a foto usada no site)
+logos/*
+!logos/wenderson.png
+
+# Arquivos temporários de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,71 @@
+:root {
+  /* Paleta Oficial — Peace Contabilidade® (extraída de logos/) */
+  --color-navy-950: #161a2b;
+  --color-navy-900: #22273d;
+  --color-navy-800: #2c3452;
+  --color-navy-700: #38446b;
+
+  --color-teal-700: #12627c;
+  --color-teal-600: #1880a0;
+  --color-cyan-500: #2f96b8;
+  --color-cyan-400: #44accc;
+  --color-cyan-100: #e8f6fa;
+
+  /* Acento estratégico sutil e CTA WhatsApp */
+  --color-gold-500: #c89b3c;
+  --color-gold-400: #e2b75b;
+  --color-gold-100: #fbf4e4;
+
+  --color-emerald-700: #0d6854;
+  --color-emerald-600: #148068;
+  --color-emerald-100: #e6f6f2;
+
+  /* Superfícies e Tipografia (alto contraste) */
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef3f8;
+  --color-border: #d6e0ec;
+  --color-border-strong: #b9c8db;
+
+  --color-text-primary: #22273d;
+  --color-text-secondary: #334155;
+  --color-text-muted: #526277;
+  --color-text-inverse: #f8fafc;
+  --color-text-inverse-muted: #cbd5e1;
+
+  /* Tipografia */
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  /* Escala de espaçamentos e layout */
+  --header-height: 74px;
+  --container-max: 1200px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Raios e sombras */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 2px 8px rgba(34, 39, 61, 0.06);
+  --shadow-md: 0 12px 28px rgba(34, 39, 61, 0.1);
+  --shadow-lg: 0 20px 44px rgba(22, 26, 43, 0.18);
+
+  /* Transições e camadas */
+  --transition-fast: 180ms ease;
+  --transition-base: 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --z-header: 100;
+  --z-dropdown: 120;
+  --z-drawer: 140;
+}
