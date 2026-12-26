@@ -7,8 +7,8 @@ export const SITE_CONFIG = Object.freeze({
   brandName: 'Peace Contabilidade®',
   shortBrand: 'Peace Contabilidade',
   logos: {
-    lightSurface: 'assets/media/logos/logo-peace-claro.png',
-    darkSurface: 'assets/media/logos/logo-peace-escuro.png',
+    lightSurface: 'logos/logo_peace_registrada.png',
+    darkSurface: 'logos/logo_peace_registrada.png',
     founderPhoto: 'logos/wenderson.png'
   },
   heroVideo: {

@@ -2,9 +2,10 @@
 SKILL.md
 prompt.txt
 
-# Artes originais pesadas/históricas (mantém apenas a foto usada no site)
+# Artes originais pesadas/históricas (mantém apenas os arquivos usados no site)
 logos/*
 !logos/wenderson.png
+!logos/logo_peace_registrada.png
 
 # Arquivos temporários de sistema operacional
 .DS_Store

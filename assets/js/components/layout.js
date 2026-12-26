@@ -84,8 +84,8 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
             class="brand-logo"
             src="${escapeHtml(headerLogoSrc)}"
             alt="${escapeHtml(SITE_CONFIG.brandName)}"
-            width="212"
-            height="104"
+            width="400"
+            height="167"
             decoding="async"
             fetchpriority="high"
           />
@@ -180,15 +180,17 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
             <a class="brand-link" href="${escapeHtml(basePath)}index.html" aria-label="${escapeHtml(
       SITE_CONFIG.brandName
     )} — Voltar ao início">
-              <img
-                class="brand-logo brand-logo--footer"
-                src="${escapeHtml(footerLogoSrc)}"
-                alt="${escapeHtml(SITE_CONFIG.brandName)}"
-                width="248"
-                height="112"
-                loading="lazy"
-                decoding="async"
-              />
+              <span class="footer-logo-badge">
+                <img
+                  class="brand-logo brand-logo--footer"
+                  src="${escapeHtml(footerLogoSrc)}"
+                  alt="${escapeHtml(SITE_CONFIG.brandName)}"
+                  width="400"
+                  height="167"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
             </a>
             <p class="footer-slogan">"${escapeHtml(SITE_CONFIG.slogan)}"</p>
             <div class="footer-meta">
