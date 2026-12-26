@@ -11,6 +11,11 @@ export const SITE_CONFIG = Object.freeze({
     darkSurface: 'assets/media/logos/logo-peace-escuro.png',
     founderPhoto: 'logos/wenderson.png'
   },
+  heroVideo: {
+    enabled: false, // Ativar como true apenas quando inserir institucional.mp4 em assets/media/video/
+    mp4: 'assets/media/video/institucional.mp4',
+    webm: 'assets/media/video/institucional.webm'
+  },
   year: 2027,
   ceo: 'Wenderson Ferreira Moreno',
   location: 'Boa Vista, RR',

@@ -44,36 +44,57 @@ function initHeroVideoFallback() {
   if (!mediaCard) return;
 
   const video = mediaCard.querySelector('video');
-  if (!video || typeof video.canPlayType !== 'function') {
-    mediaCard.classList.add('is-fallback');
+  mediaCard.classList.add('is-fallback');
+
+  if (!SITE_CONFIG.heroVideo?.enabled || !video || typeof video.canPlayType !== 'function') {
     return;
   }
 
-  // Inicia no fallback visual elegante e ativa o vídeo assim que uma mídia válida carregar
-  mediaCard.classList.add('is-fallback');
+  const mp4Source = document.createElement('source');
+  mp4Source.src = SITE_CONFIG.heroVideo.mp4;
+  mp4Source.type = 'video/mp4';
 
-  const showVideo = () => {
-    mediaCard.classList.remove('is-fallback');
-  };
+  const webmSource = document.createElement('source');
+  webmSource.src = SITE_CONFIG.heroVideo.webm;
+  webmSource.type = 'video/webm';
 
-  const showFallback = () => {
-    mediaCard.classList.add('is-fallback');
-  };
-
-  video.addEventListener('loadeddata', showVideo, { once: true });
-  video.addEventListener('canplay', showVideo, { once: true });
-  video.addEventListener('error', showFallback);
-
-  const sources = Array.from(video.querySelectorAll('source'));
   let failedSources = 0;
-  sources.forEach((source) => {
-    source.addEventListener('error', () => {
-      failedSources += 1;
-      if (failedSources >= sources.length) {
-        showFallback();
-      }
-    });
-  });
+  const onSourceError = () => {
+    failedSources += 1;
+    if (failedSources >= 2) {
+      mediaCard.classList.add('is-fallback');
+    }
+  };
+
+  mp4Source.addEventListener('error', onSourceError);
+  webmSource.addEventListener('error', onSourceError);
+
+  video.append(mp4Source, webmSource);
+  video.addEventListener('loadeddata', () => mediaCard.classList.remove('is-fallback'), { once: true });
+  video.addEventListener('canplay', () => mediaCard.classList.remove('is-fallback'), { once: true });
+  video.load();
+}
+
+function initMapFacade() {
+  const mapWrap = document.querySelector('[data-map-wrap]');
+  const trigger = document.querySelector('[data-load-map]');
+  if (!mapWrap || !trigger) return;
+
+  trigger.addEventListener(
+    'click',
+    () => {
+      const iframe = document.createElement('iframe');
+      iframe.className = 'map-iframe';
+      iframe.title =
+        'Localização da Peace Contabilidade no Google Maps — Alameda Antares, 198, Cidade Satélite, Boa Vista - RR';
+      iframe.src = SITE_CONFIG.contact.mapsEmbedUrl;
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.allowFullscreen = true;
+      mapWrap.replaceChildren(iframe);
+    },
+    { once: true }
+  );
 }
 
 function initContactForm() {
@@ -140,6 +161,7 @@ async function bootstrapHome() {
   renderSharedLayout({ basePath: './', activePage: 'home' });
   initNavigation();
   initHeroVideoFallback();
+  initMapFacade();
   syncLegalDetails();
   renderMetrics();
   renderPrinciples();

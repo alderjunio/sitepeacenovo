@@ -23,12 +23,10 @@
     <link rel="icon" type="image/png" sizes="64x64" href="./assets/icons/favicon-64x64.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,600;1,400;1,600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="modulepreload" href="./assets/js/main.js" />
+    <link rel="modulepreload" href="./assets/js/config/site.config.js" />
+    <link rel="modulepreload" href="./assets/js/components/layout.js" />
+    <link rel="modulepreload" href="./assets/js/components/navigation.js" />
     <link rel="stylesheet" href="./assets/css/tokens.css" />
     <link rel="stylesheet" href="./assets/css/base.css" />
     <link rel="stylesheet" href="./assets/css/components.css" />
@@ -41,7 +39,7 @@
       <noscript>
         <div class="container header-bar">
           <a class="brand-link" href="./index.html">
-            <img class="brand-logo" src="./assets/media/logos/logo-peace-claro.png" alt="Peace Contabilidade®" width="366" height="180" />
+            <img class="brand-logo" src="./assets/media/logos/logo-peace-claro.png" alt="Peace Contabilidade®" width="212" height="104" />
           </a>
           <a class="btn btn--whatsapp" href="https://wa.me/5595991192528" target="_blank" rel="noopener noreferrer">
             WhatsApp (95) 99119-2528
@@ -94,12 +92,10 @@
               class="hero-video"
               controls
               playsinline
-              preload="metadata"
+              preload="none"
               poster="./assets/media/images/hero-fallback.svg"
               aria-label="Vídeo institucional da Peace Contabilidade"
             >
-              <source src="./assets/media/video/institucional.mp4" type="video/mp4" />
-              <source src="./assets/media/video/institucional.webm" type="video/webm" />
               <p>
                 Seu navegador não suporta reprodução de vídeo HTML5. Fale diretamente com nossa
                 equipe pelo WhatsApp (95) 99119-2528.
@@ -113,6 +109,9 @@
                 alt="Bússola e indicadores financeiros representando a atuação consultiva da Peace Contabilidade"
                 width="800"
                 height="500"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
               />
               <div class="hero-fallback__overlay">
                 <span class="hero-fallback__badge">Apresentação Institucional</span>
@@ -166,6 +165,7 @@
                 width="300"
                 height="300"
                 loading="lazy"
+                decoding="async"
               />
               <figcaption class="about-profile-meta">
                 <strong class="about-profile-name">Wenderson Ferreira Moreno</strong>
@@ -369,15 +369,22 @@
             </a>
           </div>
 
-              <div class="map-frame-wrap">
-                <iframe
-                  class="map-iframe"
-                  title="Localização da Peace Contabilidade no Google Maps — Alameda Antares, 198, Cidade Satélite, Boa Vista - RR"
-                  src="https://maps.google.com/maps?q=Peace%20Contabilidade%2C%20Alameda%20Antares%20198%2C%20Cidade%20Sat%C3%A9lite%2C%20Boa%20Vista%20-%20RR&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  allowfullscreen
-                ></iframe>
+              <div class="map-frame-wrap" data-map-wrap>
+                <div class="map-facade">
+                  <span class="map-facade__pin" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </span>
+                  <p class="map-facade__text">
+                    Para economizar seus dados móveis, o mapa interativo é carregado apenas sob
+                    demanda.
+                  </p>
+                  <button class="btn btn--outline-light" type="button" data-load-map>
+                    Carregar mapa interativo
+                  </button>
+                </div>
               </div>
             </div>
         </div>

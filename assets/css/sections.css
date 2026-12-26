@@ -569,7 +569,36 @@
   overflow: hidden;
   border: 1px solid rgba(68, 172, 204, 0.28);
   background-color: var(--color-navy-950);
-  min-height: 300px;
+  min-height: 220px;
+}
+
+.map-facade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  min-height: 220px;
+  background: radial-gradient(circle at center, rgba(68, 172, 204, 0.14), transparent 70%);
+}
+
+.map-facade__pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(68, 172, 204, 0.18);
+  color: var(--color-cyan-400);
+}
+
+.map-facade__text {
+  font-size: 0.94rem;
+  color: var(--color-text-inverse-muted);
+  max-width: 30rem;
 }
 
 .map-iframe {

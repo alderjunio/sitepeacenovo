@@ -106,6 +106,8 @@ figure {
 
 .section {
   padding-block: var(--space-12);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 
 .section--alt {

@@ -84,8 +84,10 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
             class="brand-logo"
             src="${escapeHtml(headerLogoSrc)}"
             alt="${escapeHtml(SITE_CONFIG.brandName)}"
-            width="366"
-            height="180"
+            width="212"
+            height="104"
+            decoding="async"
+            fetchpriority="high"
           />
         </a>
 
@@ -182,9 +184,10 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
                 class="brand-logo brand-logo--footer"
                 src="${escapeHtml(footerLogoSrc)}"
                 alt="${escapeHtml(SITE_CONFIG.brandName)}"
-                width="399"
-                height="180"
+                width="248"
+                height="112"
                 loading="lazy"
+                decoding="async"
               />
             </a>
             <p class="footer-slogan">"${escapeHtml(SITE_CONFIG.slogan)}"</p>

@@ -29,6 +29,7 @@ function renderBlogCard(post, { basePath }) {
           width="640"
           height="360"
           loading="lazy"
+          decoding="async"
         />
       </div>
       <div class="blog-card__body">
