@@ -169,27 +169,6 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
       }))
     ];
 
-    const legalBlocks = [
-      SITE_CONFIG.legal.corporateName
-        ? { label: 'Razão Social', value: SITE_CONFIG.legal.corporateName }
-        : null,
-      SITE_CONFIG.legal.cnpj ? { label: 'CNPJ', value: SITE_CONFIG.legal.cnpj } : null,
-      SITE_CONFIG.legal.companyCrc
-        ? { label: 'CRC da Organização', value: SITE_CONFIG.legal.companyCrc }
-        : null,
-      {
-        label: 'Responsável Técnico',
-        value: `${SITE_CONFIG.legal.technicalResponsible.name} • ${SITE_CONFIG.legal.technicalResponsible.category}${
-          SITE_CONFIG.legal.technicalResponsible.crc
-            ? ` • ${SITE_CONFIG.legal.technicalResponsible.crc}`
-            : ''
-        }`
-      },
-      SITE_CONFIG.legal.fullAddress
-        ? { label: 'Endereço', value: SITE_CONFIG.legal.fullAddress }
-        : null
-    ].filter(Boolean);
-
     footerEl.innerHTML = `
       <div class="container">
         <div class="footer-grid">
@@ -269,19 +248,6 @@ export function renderSharedLayout({ basePath = './', activePage = 'home' } = {}
                 .join('')}
             </ul>
           </div>
-        </div>
-
-        <div class="footer-legal-grid" aria-label="Identificação profissional e cadastral">
-          ${legalBlocks
-            .map(
-              (item) => `
-                <div class="footer-legal-item">
-                  <span>${escapeHtml(item.label)}</span>
-                  <strong>${escapeHtml(item.value)}</strong>
-                </div>
-              `
-            )
-            .join('')}
         </div>
 
         <div class="footer-bottom">
